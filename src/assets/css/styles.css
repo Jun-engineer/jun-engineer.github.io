@@ -12,12 +12,12 @@
 :root {
   --color-bg-base: #020617;
   --color-bg-soft: rgba(15, 23, 42, 0.72);
-  --color-surface: rgba(15, 23, 42, 0.68);
+  --color-surface: #111b2e;
   --color-surface-strong: rgba(15, 23, 42, 0.92);
   --color-border: rgba(148, 163, 184, 0.25);
   --color-border-strong: rgba(94, 234, 212, 0.35);
   --color-text: #f8fafc;
-  --color-text-muted: #94a3b8;
+  --color-text-muted: #b6c4d8;
   --color-accent: #38bdf8;
   --color-accent-strong: #0ea5e9;
   --color-highlight: #a855f7;
@@ -35,6 +35,9 @@
 
 html {
   scroll-behavior: smooth;
+  color-scheme: dark;
+  /* Keep the root canvas dark, including mobile WebKit overscroll. */
+  background-color: var(--color-bg-base);
 }
 
 body {
@@ -44,22 +47,15 @@ body {
   font-size: 16px;
   line-height: 1.6;
   color: var(--color-text);
-  background:
+  /* Paint all background layers together; avoid a fixed negative-z layer
+     behind the body canvas, which can expose a light canvas on mobile. */
+  background-color: var(--color-bg-base);
+  background-image:
     radial-gradient(120% 120% at 90% 10%, rgba(56, 189, 248, 0.14), transparent 60%),
     radial-gradient(100% 100% at 0% 0%, rgba(168, 85, 247, 0.14), transparent 55%),
     linear-gradient(160deg, var(--color-bg-base) 0%, #0b1120 42%, #0f172a 100%);
   position: relative;
   overflow-x: hidden;
-}
-
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  background-image: linear-gradient(135deg, rgba(148, 163, 184, 0.08) 0%, rgba(15, 23, 42, 0) 50%),
-    repeating-linear-gradient(0deg, transparent, transparent 18px, rgba(56, 189, 248, 0.04) 18px, rgba(56, 189, 248, 0.04) 36px);
-  pointer-events: none;
-  z-index: -1;
 }
 
 a {
@@ -284,7 +280,7 @@ main {
   letter-spacing: 0.2em;
   text-transform: uppercase;
   font-size: 0.85rem;
-  color: rgba(148, 163, 184, 0.75);
+  color: var(--color-text-muted);
 }
 
 .hero-title {
@@ -518,13 +514,13 @@ main {
 
 .timeline-role {
   font-weight: 500;
-  color: rgba(148, 163, 184, 0.85);
+  color: var(--color-text-muted);
 }
 
 .timeline-company {
   margin: 0.6rem 0 1rem;
   font-weight: 500;
-  color: rgba(148, 163, 184, 0.75);
+  color: var(--color-text-muted);
 }
 
 .timeline-card ul {
